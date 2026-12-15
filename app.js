@@ -157,12 +157,22 @@ function initSurpriseScroll() {
         .to(".j-n3", { x: 24, y: 20, scale: 1.08, duration: 1 }, 0);
     },
     "(max-width: 960px)": function () {
-      gsap.to("#jarvisHud", {
-        scale: 1.1,
-        rotation: 8,
-        ease: "none",
-        scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: 0.6 }
+      const mHeroTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: "#hero",
+          start: "top top",
+          end: "+=75%",
+          pin: true,
+          scrub: 0.7,
+          anticipatePin: 1
+        }
       });
+
+      mHeroTl
+        .to("#jarvisHud", { scale: 1.14, rotationY: -10, rotationX: 6, duration: 1 }, 0)
+        .to(".j-n1", { x: 16, y: -12, scale: 1.06, duration: 1 }, 0)
+        .to(".j-n2", { x: -16, y: 10, scale: 1.06, duration: 1 }, 0)
+        .to(".j-n3", { x: 14, y: 14, scale: 1.06, duration: 1 }, 0);
     }
   });
 
@@ -188,25 +198,23 @@ function initSurpriseScroll() {
         .to(".fc-1, .fc-3", { rotationZ: 0, duration: 0.4 }, "-=0.3");
     },
     "(max-width: 960px)": function () {
-      gsap.utils.toArray(".flip-card").forEach((card) => {
-        const inner = card.querySelector(".flip-inner");
-        gsap.from(card, {
-          scale: 0.86,
-          y: 36,
-          opacity: 0.4,
-          duration: 0.75,
-          ease: "power3.out",
-          scrollTrigger: { trigger: card, start: "top 85%", once: true }
-        });
-        if (inner) {
-          gsap.to(inner, {
-            rotateY: 180,
-            duration: 0.9,
-            ease: "back.out(1.3)",
-            scrollTrigger: { trigger: card, start: "top 58%", once: true }
-          });
+      gsap.set(".flip-card", { scale: 0.76, rotationX: 25, opacity: 1 });
+      const mDeckTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: "#deck-stage",
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 0.85
         }
       });
+
+      mDeckTl
+        .to(".flip-card", { scale: 1, rotationX: 0, stagger: 0.06, duration: 0.45, ease: "power3.out" })
+        .to(".fc-1", { y: -185, rotationZ: -3, duration: 0.8 }, "fan")
+        .to(".fc-2", { y: 0, scale: 1.03, duration: 0.8 }, "fan")
+        .to(".fc-3", { y: 185, rotationZ: 3, duration: 0.8 }, "fan")
+        .to(".flip-inner", { rotateY: 180, stagger: 0.12, duration: 1.0, ease: "back.out(1.3)" }, "+=0.1")
+        .to(".fc-1, .fc-3", { rotationZ: 0, duration: 0.4 }, "-=0.3");
     }
   });
 
