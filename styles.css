@@ -152,19 +152,19 @@ code {
 }
 .serif-em { font-family: var(--font-accent); font-style: italic; font-weight: 600; color: var(--peach); font-size: 1.14em; }
 .serif-mint { font-family: var(--font-accent); font-style: italic; font-weight: 600; color: var(--mint); font-size: 1.14em; }
-.hero-visual { perspective: 1200px; display: grid; place-items: center; }
+.hero-visual { display: grid; place-items: center; }
 
 /* Nano Banana J.A.R.V.I.S. Holographic Stage */
 .jarvis-stage {
   position: relative; width: 400px; height: 400px;
   display: grid; place-items: center;
-  transform-style: preserve-3d; will-change: transform;
+  mix-blend-mode: screen;
+  will-change: transform;
 }
 .jarvis-img-frame {
   position: relative; width: 410px; height: 410px;
-  mix-blend-mode: screen;
-  -webkit-mask-image: radial-gradient(circle, #000 58%, transparent 76%);
-  mask-image: radial-gradient(circle, #000 58%, transparent 76%);
+  -webkit-mask-image: radial-gradient(circle, #000 50%, transparent 72%);
+  mask-image: radial-gradient(circle, #000 50%, transparent 72%);
   transition: transform 0.35s var(--ease);
 }
 .jarvis-stage.pulsing .jarvis-img-frame { transform: scale(1.06); }
