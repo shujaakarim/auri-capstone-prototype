@@ -136,7 +136,7 @@ function initSurpriseScroll() {
   // Hero crisp entrance (zero dim/blur!)
   gsap.from(".line-el", { yPercent: 105, duration: 0.9, stagger: 0.08, ease: "expo.out", clearProps: "transform" });
 
-  // FIRST-PAGE PINNED J.A.R.V.I.S. SCROLL CHOREOGRAPHY (No blur, stays sharp & animated!)
+  // FIRST-PAGE J.A.R.V.I.S. SCROLL CHOREOGRAPHY (Desktop + Mobile!)
   ScrollTrigger.matchMedia({
     "(min-width: 961px)": function () {
       const heroScrollTl = gsap.timeline({
@@ -155,10 +155,18 @@ function initSurpriseScroll() {
         .to(".j-n1", { x: 28, y: -18, scale: 1.08, duration: 1 }, 0)
         .to(".j-n2", { x: -28, y: 12, scale: 1.08, duration: 1 }, 0)
         .to(".j-n3", { x: 24, y: 20, scale: 1.08, duration: 1 }, 0);
+    },
+    "(max-width: 960px)": function () {
+      gsap.to("#jarvisHud", {
+        scale: 1.1,
+        rotation: 8,
+        ease: "none",
+        scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: 0.6 }
+      });
     }
   });
 
-  // SURPRISE 1: Desktop Pinned 3D Card Fan-Out & 180-deg Flip (All 3 cards 100% visible!)
+  // SURPRISE 1: 3D Card Fan-Out & 180-deg Flip (Desktop + Mobile!)
   ScrollTrigger.matchMedia({
     "(min-width: 961px)": function () {
       gsap.set(".flip-card", { scale: 0.72, rotationX: 30, y: 40, opacity: 1 });
@@ -178,6 +186,27 @@ function initSurpriseScroll() {
         .to(".fc-3", { x: 300, rotationZ: 6, duration: 0.8 }, "fan")
         .to(".flip-inner", { rotateY: 180, stagger: 0.12, duration: 1.0, ease: "back.out(1.3)" }, "+=0.1")
         .to(".fc-1, .fc-3", { rotationZ: 0, duration: 0.4 }, "-=0.3");
+    },
+    "(max-width: 960px)": function () {
+      gsap.utils.toArray(".flip-card").forEach((card) => {
+        const inner = card.querySelector(".flip-inner");
+        gsap.from(card, {
+          scale: 0.86,
+          y: 36,
+          opacity: 0.4,
+          duration: 0.75,
+          ease: "power3.out",
+          scrollTrigger: { trigger: card, start: "top 85%", once: true }
+        });
+        if (inner) {
+          gsap.to(inner, {
+            rotateY: 180,
+            duration: 0.9,
+            ease: "back.out(1.3)",
+            scrollTrigger: { trigger: card, start: "top 58%", once: true }
+          });
+        }
+      });
     }
   });
 
