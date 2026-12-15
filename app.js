@@ -29,10 +29,10 @@ function initSilkAuroraBackground() {
     uScroll: { value: 0 },
     uResolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
     uMouse: { value: new THREE.Vector2(0.5, 0.5) },
-    uColorA: { value: new THREE.Color("#0a0d1a") }, // Deep Midnight Indigo
-    uColorB: { value: new THREE.Color("#2d2b7f") }, // Royal Indigo
-    uColorC: { value: new THREE.Color("#6366f1") }, // Electric Indigo
-    uColorD: { value: new THREE.Color("#38bdf8") }  // Luminous Ice Cyan
+    uColorA: { value: new THREE.Color("#060918") }, // Sapphire Midnight
+    uColorB: { value: new THREE.Color("#0e3366") }, // Deep Cobalt
+    uColorC: { value: new THREE.Color("#0c749e") }, // Electric Cyan
+    uColorD: { value: new THREE.Color("#8f5d14") }  // Warm Amber-Gold
   };
 
   const vertexShader = `
