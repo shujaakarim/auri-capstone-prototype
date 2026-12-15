@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURI — Living Multimodal Companion &amp; Ops Assistant</title>
+  <meta name="description" content="AURI greets you by name, notices when you look tired, turns physical paper into Word/PDF, and automates verified weekly sales reports." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Flowing Velvet-Plum & Citrus-Mint WebGL Silk Aurora -->
+  <canvas id="webglCanvas" aria-hidden="true"></canvas>
+  <div class="aurora-scrim" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Floating Glass Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="brand">
+        <span class="brand-gem"></span>
+        <span class="brand-name">AURI</span>
+        <span class="brand-ver mono">v4.0</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#deck-stage" class="nav-link">3D Workflows</a>
+        <a href="#studio" class="nav-link">Live Studio</a>
+        <a href="#architecture" class="nav-link">Architecture</a>
+        <a href="#evaluation" class="nav-link">Evaluation</a>
+        <a href="#roadmap" class="nav-link">Roadmap</a>
+      </nav>
+
+      <a href="#studio" class="btn-pill btn-peach magnetic">
+        <span>Launch AURI</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="scroll-container">
+    <!-- ==================== HERO ==================== -->
+    <section id="hero" class="hero">
+      <div class="container hero-layout">
+        <div class="hero-content">
+          <div class="hero-tag mono reveal-hero">
+            <span class="live-dot"></span>
+            <span>AURI v4.0 &middot; SHUJAAT KARIM</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="line-wrap"><span class="line-el">Meet AURI, your</span></span>
+            <span class="line-wrap"><span class="line-el"><em class="serif-em">living desk</em> companion.</span></span>
+          </h1>
+
+          <p class="hero-sub">
+            Voice empathy, instant paper-to-Word/PDF, and verified sales reports.
+          </p>
+
+          <div class="greet-pill glass-panel">
+            <input type="text" id="heroNameInput" placeholder="Tell AURI your name (e.g. Hassan)..." maxlength="24" />
+            <button class="btn-pill btn-mint magnetic" id="heroGreetBtn">Say Hi</button>
+          </div>
+
+          <div class="hero-cta">
+            <a href="#studio" class="btn-pill btn-peach btn-lg magnetic">Open Live Studio</a>
+            <a href="#deck-stage" class="btn-pill btn-glass btn-lg magnetic">Explore &darr;</a>
+          </div>
+        </div>
+
+        <!-- Nano Banana J.A.R.V.I.S. Holographic Core (Animates Sharply on Scroll!) -->
+        <div class="hero-visual">
+          <div class="jarvis-stage" id="jarvisHud">
+            <div class="jarvis-img-frame">
+              <img src="assets/jarvis-core.jpg" alt="AURI J.A.R.V.I.S. Holographic AI Core" />
+              <div class="jarvis-core-label">
+                <span class="mono j-status">ONLINE</span>
+                <strong class="j-name speaker-slot">AURI</strong>
+              </div>
+            </div>
+
+            <div class="j-node j-n1 mono">01 / VOICE &amp; MOOD</div>
+            <div class="j-node j-n2 mono">02 / PAPER &rarr; PDF</div>
+            <div class="j-node j-n3 mono">03 / PYTHON OPS</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SURPRISE 1: PINNED 3D CARD FAN-OUT & FLIP ==================== -->
+    <section id="deck-stage" class="deck-section">
+      <div class="deck-sticky">
+        <div class="deck-header">
+          <span class="mono eyebrow">01 &middot; KEEP SCROLLING TO DEAL &amp; FLIP</span>
+          <h2 class="sec-title">Three Workflows, Unfolded in 3D</h2>
+        </div>
+
+        <div class="deck-arena">
+          <div class="flip-card fc-1">
+            <div class="flip-inner">
+              <div class="flip-face flip-front glass-panel">
+                <span class="mono f-num">01</span>
+                <h3>Friend &amp; Mood</h3>
+                <p>Dynamic Name &amp; Empathy</p>
+                <span class="mono f-hint">SCROLL TO FLIP &rarr;</span>
+              </div>
+              <div class="flip-face flip-back">
+                <span class="mono b-tag">WORKFLOW A &middot; R2, R3</span>
+                <h4>Knows You &amp; Cares</h4>
+                <p>Greets anyone by name, remembers it all session, and checks in gently if browser landmarks detect fatigue (&gt;3s, 10-min cooldown).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card fc-2">
+            <div class="flip-inner">
+              <div class="flip-face flip-front glass-panel">
+                <span class="mono f-num">02</span>
+                <h3>Paper-to-Doc</h3>
+                <p>Show &amp; Convert OCR</p>
+                <span class="mono f-hint">SCROLL TO FLIP &rarr;</span>
+              </div>
+              <div class="flip-face flip-back back-mint">
+                <span class="mono b-tag">WORKFLOW B &middot; R4</span>
+                <h4>Paper &rarr; .DOCX / .PDF</h4>
+                <p>Hold handwritten notes or printed tables to your webcam. Vision OCR extracts structured JSON into an editable preview in &lt;60s.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card fc-3">
+            <div class="flip-inner">
+              <div class="flip-face flip-front glass-panel">
+                <span class="mono f-num">03</span>
+                <h3>Verified Ops</h3>
+                <p>90m &rarr; 5m Sales Reports</p>
+                <span class="mono f-hint">SCROLL TO FLIP &rarr;</span>
+              </div>
+              <div class="flip-face flip-back back-plum">
+                <span class="mono b-tag">WORKFLOW C &middot; R5–R10</span>
+                <h4>Python + Approval Gate</h4>
+                <p>Python computes 100% of figures, flags bad dates instead of guessing, catches narrative mismatches, and waits for Owner Approve.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SURPRISE 2: CINEMA SCALE-UP STUDIO ==================== -->
+    <section id="studio" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <span class="mono eyebrow">02 &middot; INTERACTIVE LIVE STUDIO</span>
+          <h2 class="sec-title">Test AURI’s Voice, OCR &amp; Sales Ops</h2>
+        </div>
+
+        <div class="studio-cinema glass-panel" id="studioCinema">
+          <!-- Real App Window Chrome -->
+          <div class="app-chrome">
+            <div class="chrome-dots"><span></span><span></span><span></span></div>
+            <div class="studio-tabs" id="studioTabs">
+              <button class="s-tab active" data-tab="companion">01. Companion</button>
+              <button class="s-tab" data-tab="paper">02. Paper &rarr; Doc</button>
+              <button class="s-tab" data-tab="ops">03. Sales Ops</button>
+            </div>
+            <span class="mono chrome-badge">SESSION: <strong class="speaker-slot">HASSAN</strong></span>
+          </div>
+
+          <!-- PANE 1 -->
+          <div class="s-pane active" data-pane="companion">
+            <div class="pane-grid">
+              <div class="pane-left">
+                <span class="mono pane-kicker">R2 &amp; R3 &middot; PERSONA &amp; MOOD SYNC</span>
+                <h3>Friend Mode &amp; Expression Check</h3>
+                <p>Switch who is at the desk or simulate a tired expression (&gt;3s) to see AURI adapt its tone and aurora.</p>
+
+                <div class="ctrl-group">
+                  <span class="mono ctrl-label">ACTIVE SPEAKER</span>
+                  <div class="pill-row">
+                    <button class="sel-pill active" data-name="Hassan">Hassan</button>
+                    <button class="sel-pill" data-name="Sara">Sara</button>
+                    <button class="sel-pill" data-name="Shujaat">Shujaat</button>
+                  </div>
+                </div>
+
+                <div class="ctrl-group">
+                  <span class="mono ctrl-label">FACIAL EXPRESSION (&gt;3s)</span>
+                  <div class="pill-row">
+                    <button class="mood-pill active" data-mood="neutral">Focused</button>
+                    <button class="mood-pill" data-mood="tired">Tired</button>
+                    <button class="mood-pill" data-mood="stressed">Stressed</button>
+                  </div>
+                </div>
+
+                <button class="btn-pill btn-peach magnetic" id="speakBtn">Play Voice Response</button>
+              </div>
+
+              <div class="pane-right glass-inset">
+                <div class="voice-hud-top">
+                  <span class="mono mood-status" id="moodStatus">FRIEND MODE &middot; NEUTRAL</span>
+                  <span class="mono hud-rec">10m COOLDOWN</span>
+                </div>
+                <div class="wave-bars" id="waveBars">
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <p class="dialogue-text" id="dialogueText">“Hey Hassan! Good to see you. Want to digitize a paper note or run the Monday sales report?”</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANE 2 -->
+          <div class="s-pane" data-pane="paper">
+            <div class="pane-grid">
+              <div class="pane-left">
+                <span class="mono pane-kicker">R4 &middot; SHOW &amp; CONVERT ENGINE</span>
+                <h3>Webcam Paper &rarr; Editable Preview</h3>
+                <p>Select a sample sheet, run Vision OCR, edit any typo on the right, and export formatted <code>.docx</code> or <code>.pdf</code>.</p>
+                <div class="pill-row" style="margin: 16px 0;">
+                  <button class="doc-pill active" data-doc="notes">Handwritten Notes</button>
+                  <button class="doc-pill" data-doc="invoice">Printed Invoice</button>
+                </div>
+                <button class="btn-pill btn-mint magnetic" id="ocrRunBtn">Capture &amp; Extract OCR</button>
+                <span class="mono status-msg" id="ocrStatus">Ready for webcam snapshot.</span>
+              </div>
+
+              <div class="pane-right glass-inset">
+                <span class="mono ctrl-label">EDITABLE PREVIEW (97% CONFIDENCE)</span>
+                <textarea id="ocrEditor" rows="6">Monday Ops Notes — Dec 15
+• Restock Pro Hub (420 units)
+• Check 3 flagged date rows in weekly CSV
+• Send approved PDF report to Sarah</textarea>
+                <div class="pill-row" style="margin-top: 14px;">
+                  <button class="btn-pill btn-glass btn-sm" id="exportDocxBtn">Approve &amp; Save .DOCX</button>
+                  <button class="btn-pill btn-peach btn-sm" id="exportPdfBtn">Approve &amp; Save .PDF</button>
+                </div>
+                <span class="mono status-msg" id="docExportToast"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANE 3 -->
+          <div class="s-pane" data-pane="ops">
+            <div class="pane-grid">
+              <div class="pane-left">
+                <span class="mono pane-kicker">R5–R10 &middot; DETERMINISTIC PYTHON OPS</span>
+                <h3>Weekly CSV, Verifier &amp; Approval Gate</h3>
+                <p>Python computes 100% of figures, flags 3 unreadable date rows, catches a narrative mismatch, and blocks unlisted email addresses.</p>
+                <div class="ops-stack">
+                  <button class="btn-pill btn-peach" id="opsRunBtn">1. Run Python Pipeline (3 bad dates)</button>
+                  <button class="btn-pill btn-glass" id="opsBlockBtn">2. Test Unlisted Email Block (R10)</button>
+                  <button class="btn-pill btn-mint" id="opsApproveBtn" disabled>3. Owner Approve &amp; Deliver</button>
+                </div>
+                <div class="ops-log mono" id="opsLog">
+                  <div>[READY] monday_sales_w50.csv queued.</div>
+                </div>
+              </div>
+
+              <div class="pane-right glass-inset">
+                <div class="pdf-preview">
+                  <div class="pdf-head mono">
+                    <span>WEEKLY SALES REPORT &middot; W50</span>
+                    <span class="stamp" id="opsStamp">PENDING</span>
+                  </div>
+                  <div class="pdf-kpis">
+                    <div><span>Revenue</span><strong>$148,920.50</strong></div>
+                    <div><span>Top Product</span><strong>Pro Hub</strong></div>
+                    <div><span>Flagged</span><strong>3 bad dates</strong></div>
+                  </div>
+                  <svg viewBox="0 0 240 60" class="pdf-chart">
+                    <polyline fill="none" stroke="#2EE6A6" stroke-width="2.5" stroke-linecap="round" points="8,48 48,36 92,40 136,18 182,23 230,8" />
+                  </svg>
+                  <span class="mono pdf-foot">0% LLM math &bull; Verified against pandas</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SURPRISE 3: DIAGONAL CASCADE ARCHITECTURE ==================== -->
+    <section id="architecture" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <span class="mono eyebrow">03 &middot; CLEAN 4-PART ARCHITECTURE</span>
+          <h2 class="sec-title">Compact, auditable, &amp; human-gated.</h2>
+        </div>
+
+        <div class="arch-grid" id="archGrid">
+          <div class="arch-card glass-panel cascade-card">
+            <span class="mono c-idx">01</span>
+            <h4>Web Client (Next.js / React)</h4>
+            <p>Live Voice/Video HUD, dynamic name onboarding, browser-side facial landmarks (never stored), editable OCR preview, and approval screen.</p>
+          </div>
+          <div class="arch-card glass-panel cascade-card">
+            <span class="mono c-idx">02</span>
+            <h4>API Backend (FastAPI / Python)</h4>
+            <p>Google OAuth (401 gate), ephemeral voice/vision tokens, session speaker memory, and strict human approval gate before Drive or Gmail.</p>
+          </div>
+          <div class="arch-card glass-panel cascade-card">
+            <span class="mono c-idx">03</span>
+            <h4>Python Doc &amp; Data Worker</h4>
+            <p>Converts structured OCR JSON into <code>.docx</code>/<code>.pdf</code> and runs <code>pandas</code> + <code>matplotlib</code> + narrative verifier on spreadsheets.</p>
+          </div>
+          <div class="arch-card glass-panel cascade-card">
+            <span class="mono c-idx">04</span>
+            <h4>PostgreSQL Database</h4>
+            <p>Stores <code>users</code>, <code>live_sessions</code> (speaker name &amp; tone), <code>recipients</code> allowlist, <code>requests &amp; runs</code>, and <code>artifacts &amp; approvals</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EVALUATION & ROADMAP ==================== -->
+    <section id="evaluation" class="section">
+      <div class="container">
+        <div class="eval-head">
+          <div>
+            <span class="mono eyebrow">04 &middot; 24-CASE EVALUATION SUITE</span>
+            <h2 class="section-title">Target: &ge;22 / 24 end-to-end passes.</h2>
+          </div>
+          <div class="pill-row">
+            <button class="sel-pill f-btn active" data-group="all">All (24)</button>
+            <button class="sel-pill f-btn" data-group="A">A. Sales (10)</button>
+            <button class="sel-pill f-btn" data-group="B">B. Paper-to-Doc (6)</button>
+            <button class="sel-pill f-btn" data-group="C">C. Name &amp; Mood (5)</button>
+            <button class="sel-pill f-btn" data-group="D">D. Safety (3)</button>
+          </div>
+        </div>
+
+        <div class="eval-metrics-grid" id="evalMetrics">
+          <div class="eval-card glass-panel" data-group="A">
+            <div class="eval-ring" style="--p:100; --c:#38BDF8"><span>100%</span></div>
+            <div>
+              <span class="mono e-tag">GROUP A &middot; 10 CASES</span>
+              <h4>Sales Reports</h4>
+              <p>Matches pandas ground truth; 3 bad dates flagged.</p>
+            </div>
+          </div>
+          <div class="eval-card glass-panel" data-group="B">
+            <div class="eval-ring" style="--p:96; --c:#FBBF24"><span>95%+</span></div>
+            <div>
+              <span class="mono e-tag">GROUP B &middot; 6 CASES</span>
+              <h4>Paper-to-Word / PDF</h4>
+              <p>Valid .docx &amp; .pdf from handwritten or printed sheets.</p>
+            </div>
+          </div>
+          <div class="eval-card glass-panel" data-group="C">
+            <div class="eval-ring" style="--p:94; --c:#38BDF8"><span>5/5</span></div>
+            <div>
+              <span class="mono e-tag">GROUP C &middot; 5 CASES</span>
+              <h4>Name &amp; Mood Check</h4>
+              <p>Remembers caller name; triggers check-in on fatigue.</p>
+            </div>
+          </div>
+          <div class="eval-card glass-panel" data-group="D">
+            <div class="eval-ring" style="--p:100; --c:#34D399"><span>100%</span></div>
+            <div>
+              <span class="mono e-tag">GROUP D &middot; 3 CASES</span>
+              <h4>Safety &amp; Approval</h4>
+              <p>Unlisted emails &amp; pre-approval writes 100% blocked.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <span class="mono eyebrow">05 &middot; WEEKS 8–12 PLAN &amp; 5-MIN DEMO</span>
+          <h2 class="section-title">From skeleton to live friend demo.</h2>
+        </div>
+
+        <div class="arch-grid" id="roadmapGrid">
+          <div class="arch-card glass-panel road-card"><span class="mono c-idx">WEEK 8</span><h4>Core + Paper-to-Doc</h4><p>Login, PostgreSQL, webcam snapshot &rarr; Vision OCR &rarr; .docx &amp; .pdf locally.</p></div>
+          <div class="arch-card glass-panel road-card"><span class="mono c-idx">WEEK 9</span><h4>Voice &amp; Mood Check</h4><p>Real-time friendly voice chat asking any user's name + facial expression trigger.</p></div>
+          <div class="arch-card glass-panel road-card"><span class="mono c-idx">WEEK 10</span><h4>Sales Engine &amp; Gates</h4><p>Python report pipeline, verifier, 3 charts, human approval, Drive &amp; Gmail.</p></div>
+          <div class="arch-card glass-panel road-card"><span class="mono c-idx">WEEK 11–12</span><h4>Deploy &amp; Friend Demo</h4><p>Public URL, 24 eval cases recorded, and two unassisted 5-minute friend demos.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pro-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="f-brand">
+          <a href="#hero" class="brand">
+            <span class="brand-gem"></span>
+            <span class="brand-name">AURI</span>
+            <span class="brand-ver mono">v4.0</span>
+          </a>
+          <p>A warm, human-gated multimodal companion for voice check-ins, paper-to-document conversion, and deterministic sales reporting.</p>
+        </div>
+
+        <div class="f-col">
+          <span class="mono f-head">NAVIGATION</span>
+          <a href="#deck-stage">3D Workflows</a>
+          <a href="#studio">Live Studio</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#evaluation">24-Case Eval</a>
+        </div>
+
+        <div class="f-col">
+          <span class="mono f-head">CORE STACK</span>
+          <span>Next.js &amp; FastAPI</span>
+          <span>Python (pandas / docx)</span>
+          <span>PostgreSQL Audit</span>
+          <span>Three.js &amp; GSAP</span>
+        </div>
+
+        <div class="f-col">
+          <span class="mono f-head">CAPSTONE SPEC</span>
+          <span>Author: Shujaat Karim</span>
+          <span>Date: 15 Dec 2026</span>
+          <span>Target: &ge;22/24 Eval Pass</span>
+          <a href="#hero" class="f-top">Back to top &uarr;</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom mono">
+        <span>&copy; 2026 AURI Capstone Prototype &bull; Built by Shujaat Karim</span>
+        <span>OPT-IN PRIVACY &bull; HUMAN-GATED DELIVERY</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
